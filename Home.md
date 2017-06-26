@@ -39,4 +39,8 @@ MindTheGap:
 Short Read Connector:
 
     docker run --rm -i -t -v $PWD/tmp/:/tmp -v $PWD/data/ShortReadConnector/:/src gatb_tools_machine -c rconnector -- -b /src/c1.fasta.gz -q /src/fof.txt -p src_linker
-    # there is a fix to do: results are written inside the container; now way to get them out!
+
+DiscoSNP++:
+
+    docker run --rm -i -t -v $PWD/tmp/:/tmp -v $PWD/data/DiscoSnp/:/disco gatb_tools_machine -c discosnp -- -r /disco/fof.txt -T
+
