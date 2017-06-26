@@ -82,8 +82,8 @@ This command explained:
             provided with the simka software to test it.
        [9]: tells simka where to put results. Of course, simka will write 
             within /tmp directory inside the container. However, since we
-            have directive [4], data writing is actually done in $PWD, i.e.
-            a local directory.
+            have directive [4], data writing is actually done in $PWD/tmp, 
+            i.e. a local directory.
        [10]: tells simka where to put temporary files. 
 
 Now that you see how you can start 'simka' GATB-Tool, you will be capable of using all other tools.
