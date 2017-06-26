@@ -1,8 +1,8 @@
-## Pre-requisites
+# Pre-requisites
 
 We suppose here that you have built the gatb_tools_machine using "docker build" command.
 
-## Using the Docker Image
+# Using the Docker Image
 
 This project contains a 'data' directory that can be used to illustrate how to execute a GATB-Tool inside the Docker container named 'gatb_tools_machine' with real data located outside the container.
 
@@ -16,9 +16,39 @@ Now, within "gatb-tools-machine Github home project", we have:
     ./tmp: a working directory
     ./data: test data for each tool; in turn, we have a sub-folder for each tool to test
 
-Here are commands to execute to run a test of:
+# How to use the image on the command-line?
 
-**Simka:**
+General form of the command to use is as follows:
+
+    docker run --rm -i -t gatb_tools_machine -c <command> -- <arguments>
+    
+    where:
+        <command>: see ./run-tool.sh
+        <arguments>: see ./run-tool.sh
+
+## Example: running Simka
+
+To illustrate the use of this GATB-Tools Docker Image, let's take the example of running SIMKA tool.
+
+When using Simka on the command-line, you use such a command line:
+
+    cd simka/bin
+    ./simka  -in ../example/simka_input.txt -out ./simka_results/ -out-tmp ./simka_temp_output
+    ---1---  ---2-----------------------------------------------------------------------------
+    
+    1: Simka program name
+    2: Simka arguments
+
+Now, to run Simka using the Docker container *gatb_tools_machine*, you simply do this:
+
+    docker run --rm -i -t -v $PWD:/tmp gatb_tools_machine   -c simka -- <Simka arguments>
+    ---1-------------------------------------------------   ---2----    ---3-------------
+    
+    1: Start the Docker container (more on that, below)
+    2: We say that we want to use 'simka' (more on that, below)
+    3: Simka arguments
+
+Here is a real example:
 
     docker run --rm -i -t -v $PWD/tmp/:/tmp -v $PWD/data/simka/:/simka gatb_tools_machine -c simka -- -in /simka/simka_input.txt -out /tmp/simka_results/ -out-tmp /tmp/simka_temp_output
 
@@ -71,7 +101,11 @@ This command explained:
 
 Now that you see how you can start 'simka' GATB-Tool, you will be capable of using all other tools.
 
-Here are a list of basic command to use to test all provided GATB-Tools with sample data.
+## Running other GATB-Tools
+
+# Running other tools
+
+Here is a list of basic command to use to test all provided GATB-Tools with sample data.
 
 **Simka visualization:**
 
@@ -109,3 +143,18 @@ Here are a list of basic command to use to test all provided GATB-Tools with sam
 **TakeABreak:**
 
     docker run --rm -i -t -v $PWD/tmp/:/tmp -v $PWD/data/TakeABreak/:/tab gatb_tools_machine -c takeabreak -- -in /tab/test4.fasta.gz -out /tmp/test4.takeabreak
+
+## GATB-Tools documentation****
+
+In addition, please refer to the appropriate GATB-Tools to review how to use their respective command-line arguments.
+
+Documentation is here:
+
+*  [Simka](https://github.com/GATB/simka)
+*  [DSK](https://github.com/GATB/dsk)
+*  [BLOOCOO](https://github.com/GATB/bloocoo)
+*  [MindTheGap](https://github.com/GATB/MindTheGap)
+*  [Minia](https://github.com/GATB/minia)
+*  [Short Read Connector](https://github.com/GATB/short_read_connector)
+*  [DiscoSNP++](https://github.com/GATB/DiscoSnp)
+*  [TakeABreak](https://github.com/GATB/TakeABreak)
