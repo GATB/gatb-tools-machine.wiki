@@ -48,3 +48,7 @@ export TMP_DIR=/omaha-beach/pdurand/gatb-tools-machine/tmp
 
 /opt/run-tool.sh -c simka -- -in $DATA_DIR/simka_input.txt -out $TMP_DIR/simka_results/ -out-tmp $TMP_DIR/simka_temp_output
 ```
+
+In the above short script, we suppose that the data are located on 'omaha-beach'Simply adapt paths to your needs. If you want to use data located in your home, use $GODOCKER\_HOME variable instead of '/omaha-beach'.
+
+In this script, please DO NOT modify path: ```/opt/run-tool.sh```. It targets the gatb-tools-machine's program located within gatb-tools-machine Docker container that is used to start a GATB-Tools software.
