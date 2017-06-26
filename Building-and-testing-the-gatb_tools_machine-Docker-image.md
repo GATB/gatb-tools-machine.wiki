@@ -7,8 +7,6 @@ This project mostly consists in a Dockerfile to be used to create a single Docke
 
 # Building the "gatb_tools_machine" Docker Image
 
-As stated in the [README.md](https://github.com/GATB/gatb-tools-machine/blob/master/README.md) file of this project:
-
     # prepare a directory
     cd <some-working-directory>
     # clone this project locally
