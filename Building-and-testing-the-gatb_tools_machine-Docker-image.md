@@ -19,3 +19,10 @@ As stated in the [README.md](https://github.com/GATB/gatb-tools-machine/blob/mas
     # (do not forget ending '.': it is part of the docker build command)
     docker build -f Dockerfile -t gatb_tools_machine .
 
+# Test the image
+
+    docker run --rm -i -t gatb_tools_machine -c test
+
+# Display list of available GATB-Tools
+
+    docker run --rm -i -t gatb_tools_machine -c version
