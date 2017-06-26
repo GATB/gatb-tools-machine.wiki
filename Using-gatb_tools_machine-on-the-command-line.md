@@ -1,6 +1,6 @@
 # Pre-requisites
 
-We suppose here that you have built the _gatb_tools_machine_ using "docker build" command.
+We suppose here that you have built the _gatb_tools_machine_ using [docker build](https://github.com/GATB/gatb-tools-machine/wiki/Building-and-testing-the-gatb_tools_machine-Docker-image) command.
 
 # Using the Docker Image
 
