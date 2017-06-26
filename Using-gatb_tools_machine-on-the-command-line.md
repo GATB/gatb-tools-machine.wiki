@@ -1,6 +1,6 @@
 # Pre-requisites
 
-We suppose here that you have built the gatb_tools_machine using "docker build" command.
+We suppose here that you have built the _gatb_tools_machine_ using "docker build" command.
 
 # Using the Docker Image
 
@@ -23,8 +23,17 @@ General form of the command to use is as follows:
     docker run --rm -i -t gatb_tools_machine -c <command> -- <arguments>
     
     where:
-        <command>: see ./run-tool.sh
-        <arguments>: see ./run-tool.sh
+        <command>: must be one of (case-sensitive):
+                   - simka, simka-visu, 
+                   - bloocoo, metabloocoo,
+                   - dsk, dsk2ascii
+                   - MindTheGap
+                   - minia
+                   - rconnector (Short Read Connector)
+                   - discosnp
+                   - takeabreak
+                   - h5dump, dbgh5, dbginfo
+        <arguments>: tool arguments
 
 ## Example: running Simka
 
@@ -50,6 +59,7 @@ Now, to run Simka using the Docker container *gatb_tools_machine*, you simply do
 
 Here is a real example:
 
+    cd <gatb-tools-machine Github home project>
     docker run --rm -i -t -v $PWD/tmp/:/tmp -v $PWD/data/simka/:/simka gatb_tools_machine -c simka -- -in /simka/simka_input.txt -out /tmp/simka_results/ -out-tmp /tmp/simka_temp_output
 
 You'll see results in '$PWD/tmp' when the command has finished to execute.
@@ -103,8 +113,6 @@ Now that you see how you can start 'simka' GATB-Tool, you will be capable of usi
 
 ## Running other GATB-Tools
 
-# Running other tools
-
 Here is a list of basic command to use to test all provided GATB-Tools with sample data.
 
 **Simka visualization:**
@@ -144,7 +152,7 @@ Here is a list of basic command to use to test all provided GATB-Tools with samp
 
     docker run --rm -i -t -v $PWD/tmp/:/tmp -v $PWD/data/TakeABreak/:/tab gatb_tools_machine -c takeabreak -- -in /tab/test4.fasta.gz -out /tmp/test4.takeabreak
 
-## GATB-Tools documentation****
+## GATB-Tools documentation
 
 In addition, please refer to the appropriate GATB-Tools to review how to use their respective command-line arguments.
 
