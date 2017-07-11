@@ -1,10 +1,12 @@
 ## Introduction 
 
-Originally, the GATB-Tools-Machine Docker container was made using a Debian 8 (Jessie) Linux base. Such a base container sizes 128 Mb... can we do better to reduce the overall size of the GATB-Tools Machine?
+Originally, the GATB-Tools-Machine Docker container was made using a [Debian 8 (Jessie) Linux base](https://github.com/GATB/gatb-tools-machine/blob/master/Dockerfile). Such a base container sizes 128 Mb... can we do better to reduce the overall size of the GATB-Tools Machine?
 
 ## Alpine Linux 
 
 The solution we setup relies on the use of an [Alpine Linux](https://alpinelinux.org) 3.6 micro-distribution that only weights 4 Mb. To that, we have to add some libraries required to run GATB softwares, but the "ready-to-run" GATB-Tools Alpine based container sizes... 22 Mb.
+
+A first use of Linux Alpine was made [by using directly](https://github.com/GATB/gatb-tools-machine/blob/master/Dockerfile.alpine) GATB-Tool binaries as they are built by Genscale Team using gcc/g++ compiler on a Debian Linux (e.g. [here](https://ci.inria.fr/gatb-core/view/DiscoSnp/job/tool-discosnp-release-debian/) is the Jenkins task doing that for DiscoSnp Tool). However, this solution was not entirely satisfactory as the execution of these binaries on an Alpine system produces warning messages regarding std c/c++ librairies. Instead of trying to solve this issue we choose another approach: compiling the source codes of out tools using an Alpine based c/c++ compiling machine.
 
 ## Our implementation
 
